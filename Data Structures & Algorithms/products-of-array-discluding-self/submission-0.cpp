@@ -1,18 +1,21 @@
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        int n = nums.size();
-        vector<int> res(n, 1);
-
-        for (int i = 1; i < n; i++) {
-            res[i] = res[i - 1] * nums[i - 1];
+        vector<int> product(nums.size(),1);
+         int mul =1;
+        for( int i =0;i<nums.size();i++){
+            product[i]*=mul;
+            mul*=nums[i];
         }
+         mul=1;
+        for( int j = nums.size()-1;j>=0;j--){
+            product[j]*=mul;
+            mul*=nums[j];
 
-        int postfix = 1;
-        for (int i = n - 1; i >= 0; i--) {
-            res[i] *= postfix;
-            postfix *= nums[i];
         }
-        return res;
+         return product;
+
     }
 };
+// Time complexity: 0(n) + 0(n) = 0(n)
+//Space complexity: 0(n)
