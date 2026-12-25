@@ -1,21 +1,26 @@
 class Solution {
 public:
     int characterReplacement(string s, int k) {
-        vector<int>hash( 26 ,0);
-        int maxfreq = 0 , maxlength =0;
-        int l =0, r=0;
-        while( r<s.size()){
-            hash[s[r]-'A']++;
-            maxfreq =  max( maxfreq, hash[s[r]-'A']);
-            if( ((r-l+1)-maxfreq) > k){
-                hash[s[l]-'A']--;
-                l++;
+        int left =0;
+        int right =0;
+        int maxLen =1;
+        int maxFreq =0;
+         int freq[26]= {0};
+        while( right< s.size()){
+            freq[s[right]-'A']++;
+            maxFreq = max( maxFreq, freq[s[right]-'A']);
+            int currLen = right-left+1;
+            if( currLen-maxFreq >k){
+                freq[s[left]-'A']--;
+                left++;
             }
-            maxlength = max( maxlength , r-l+1);
-            r++;
-        }
-        return maxlength;
+              currLen = right-left+1;
+            
+            maxLen = max( maxLen, currLen);
+            right++;
 
+        }
+        return maxLen;
         
     }
 };
