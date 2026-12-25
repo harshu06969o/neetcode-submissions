@@ -1,19 +1,22 @@
 class Solution {
 public:
     int maxArea(vector<int>& heights) {
+          int leftIndex =0;
+          int rightIndex = heights.size()-1;
+          int maxWater =0;
+          while( leftIndex< rightIndex){
+            int currentCapacity = ( rightIndex-leftIndex) * min( heights[leftIndex], heights[rightIndex]);
+            maxWater =  max( maxWater, currentCapacity);
+            if( heights[leftIndex]< heights[rightIndex]){
+                leftIndex++;
+            } 
+            else {
+                rightIndex--;
+            }
 
-         int leftptr = 0  , rightptr = heights.size()-1;
-          int maxarea = 0;
 
-         while( leftptr<rightptr){
-             int mini = min ( heights[leftptr] , heights[rightptr]);
-             maxarea = max( maxarea , (rightptr-leftptr)*mini);
-             if( heights[leftptr]< heights[rightptr]) leftptr++;
-             else rightptr--;
-
-         }
-         return  maxarea;
-
+          }
+           return maxWater;
 
         
     }
