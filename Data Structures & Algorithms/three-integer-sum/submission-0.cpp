@@ -1,37 +1,26 @@
 class Solution {
 public:
     vector<vector<int>> threeSum(vector<int>& nums) {
-        sort(nums.begin(), nums.end());
+        unordered_map<int,int> indexes;
+        set<vector<int>> sumSet;
+        for( int i =0;i<nums.size()-1;i++){
+             indexes.clear();
+            for( int j =i+1;j<nums.size();j++){
+                int currSum = nums[i]+nums[j];
+                int remSum = -1*currSum;
+                if( indexes.find(remSum)!=indexes.end()){
+                    vector<int> triplet = { nums[i],nums[j],remSum};
+                    sort(triplet.begin(),triplet.end());
+                    sumSet.insert(triplet);
 
-        int n = nums.size();
-        vector<vector<int>> ans;
-
-        for (int i = 0; i < n - 2; i++) {
-            if (i > 0 && nums[i] == nums[i - 1]) continue;
-
-            int l = i + 1;
-            int r = n - 1;
-
-            while (l < r) {
-                int sum = nums[i] + nums[l] + nums[r];
-
-                if (sum == 0) {
-                    ans.push_back({nums[i], nums[l], nums[r]});
-                    l++;
-                    r--;
-
-                    while (l < r && nums[l] == nums[l - 1]) l++;
-                    while (l < r && nums[r] == nums[r + 1]) r--;
                 }
-                else if (sum < 0) {
-                    l++;
-                }
-                else {
-                    r--;
-                }
+                indexes[nums[j]]=j;
+
             }
         }
+        vector<vector<int>>result( sumSet.begin(),sumSet.end());
+        return result;
 
-        return ans;
+        
     }
 };
