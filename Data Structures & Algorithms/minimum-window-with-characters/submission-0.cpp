@@ -1,40 +1,37 @@
 class Solution {
 public:
     string minWindow(string s, string t) {
-        if (t.empty()) return "";
-
-        unordered_map<char, int> countT, window;
-        for (char c : t) {
-            countT[c]++;
+        int minLen = INT_MAX;
+        int hash[256]={0};
+        int left =0, right =0;
+        int sIndex =-1;
+        for ( char c:t){
+            hash[c]++;
         }
+         int count =0;
+        while(right<s.size()){
+            if( hash[s[right]]>0){
+                count++;
 
-        int have = 0, need = countT.size();
-        pair<int, int> res = {-1, -1};
-        int resLen = INT_MAX;
-        int l = 0;
-
-        for (int r = 0; r < s.length(); r++) {
-            char c = s[r];
-            window[c]++;
-
-            if (countT.count(c) && window[c] == countT[c]) {
-                have++;
             }
+            hash[s[right]]--;
+            while( count == t.size()){
+                if( right-left+1 < minLen){
+                    minLen = right-left+1;
+                    sIndex = left;
 
-            while (have == need) {
-                if ((r - l + 1) < resLen) {
-                    resLen = r - l + 1;
-                    res = {l, r};
                 }
+                hash[s[left]]++;
+                if ( hash[s[left]]>0){
+                    count--;
 
-                window[s[l]]--;
-                if (countT.count(s[l]) && window[s[l]] < countT[s[l]]) {
-                    have--;
                 }
-                l++;
+                left++;
             }
+            right++;
+
         }
-
-        return resLen == INT_MAX ? "" : s.substr(res.first, resLen);
+         return ( sIndex == -1) ? "" : s.substr(sIndex, minLen);
+        
     }
 };
