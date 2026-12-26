@@ -1,40 +1,44 @@
 class Solution {
 public:
-     
-   
-    void bfs( vector<vector<char>>& grid , vector<vector<int>> &visited, int  row , int col){
-        queue<pair<int,int>>q;
-        q.push({row, col});
-         int delrow[] = { -1, 0 , 1, 0};
-      int delcol[]= { 0, 1, 0, -1};
-        while(!q.empty()){
-             auto[currrow, currcol]= q.front();
-             q.pop();
-             for( int i =0; i<4 ; i++){
-                int nrow = currrow + delrow[i];
-                int ncol = currcol + delcol[i];
-                if( nrow>=0 && nrow<grid.size() && ncol>=0 && ncol < grid[0].size() && !visited[nrow][ncol] && grid[nrow][ncol]=='1'){
-                    visited[nrow][ncol]=1;
-                    q.push({ nrow, ncol});
-                }
+    void bfs( int row , int col, vector<vector<bool>>&vis, vector<vector<char>>&grid){
+        queue<pair<int,int>>landCoordinates;
+        vis[row][col]=1;
+        landCoordinates.push({row,col});
+        int delRow[]= { -1,0,1,0};
+        int delCol[]= { 0,1,0,-1};
+
+         while( !landCoordinates.empty()){
+             auto[currRow, currCol] = landCoordinates.front();
+             landCoordinates.pop();
+             for( int i =0;i<4;i++){
+                 int nRow = currRow + delRow[i];
+                 int nCol = currCol + delCol[i];
+                 if( nRow>=0 && nRow< grid.size() && nCol >=0 && nCol < grid[0].size() && !vis[nRow][nCol] && grid[nRow][nCol] == '1'){
+                    vis[nRow][nCol] = true;
+                    landCoordinates.push({nRow,nCol});
+                 }
              }
 
 
-        }
+         }
+
     }
     int numIslands(vector<vector<char>>& grid) {
-         vector<vector<int>> visited( grid.size(), vector<int>( grid[0].size(),0 ));
-          int numOfIslands =0;
-         for( int i =0; i< grid.size();i++){
-            for( int j =0 ; j<grid[0].size(); j++){
-                if( !visited[i][j] && grid[i][j]=='1'){
-                    visited[i][j]=1;
-                  bfs( grid, visited , i , j);
-                   numOfIslands++;
-                }
+        int n = grid.size(), m = grid[0].size();
+        
+        int islands =0;
+        vector<vector<bool>> vis( n, vector<bool>(m,false));
+        for( int i =0;i<n;i++){
+            for( int j =0;j<m;j++){
+                 if( grid[i][j] == '1' && !vis[i][j]){
+                    bfs( i, j, vis, grid);
+                    islands++;
+                 }
             }
-         }
-          return numOfIslands;
+        }
+         return islands;
+
+
 
         
     }
