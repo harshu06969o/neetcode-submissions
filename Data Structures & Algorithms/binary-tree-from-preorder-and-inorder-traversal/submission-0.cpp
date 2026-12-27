@@ -11,24 +11,29 @@
  */
 
 class Solution {
-    int preIdx = 0;
-    int inIdx = 0;
-
-    TreeNode* dfs(vector<int>& preorder, vector<int>& inorder, int limit) {
-        if (preIdx >= preorder.size()) return nullptr;
-        if (inorder[inIdx] == limit) {
-            inIdx++;
-            return nullptr;
-        }
-
-        TreeNode* root = new TreeNode(preorder[preIdx++]);
-        root->left = dfs(preorder, inorder, root->val);
-        root->right = dfs(preorder, inorder, limit);
-        return root;
-    }
-
 public:
+   TreeNode* buildPreorder( vector<int>&preorder, int preStart, int preEnd, vector<int>& inorder, int inStart, int inEnd, unordered_map<int,int>& inIndex)
+   {
+      if( inStart > inEnd || preStart > preEnd) return nullptr;
+       TreeNode* root = new TreeNode ( preorder[preStart]);
+       int inRoot = inIndex[preorder[preStart]];
+       int numsLeft = inRoot-inStart;
+       root->left = buildPreorder( preorder, preStart+1, preStart + numsLeft, inorder,inStart, inRoot-1, inIndex);
+       root->right = buildPreorder( preorder, preStart + numsLeft + 1, preEnd, inorder, inRoot+1, inEnd, inIndex);
+       return root;
+
+
+
+
+      
+   }
     TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {
-        return dfs(preorder, inorder, INT_MAX);
+        unordered_map<int,int> inIndex;
+        for( int i =0;i<inorder.size();i++){
+             inIndex[inorder[i]]=i;
+        }
+         int n = preorder.size();
+        return buildPreorder( preorder, 0, n-1, inorder,0,n-1,inIndex);
+        
     }
 };
