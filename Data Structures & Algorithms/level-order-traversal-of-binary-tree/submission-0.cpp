@@ -13,24 +13,27 @@
 class Solution {
 public:
     vector<vector<int>> levelOrder(TreeNode* root) {
+        
         vector<vector<int>>ans;
-        queue<TreeNode*>q;
-          if(!root) return ans;
-        q.push( root);
-        while(!q.empty()){
-            int n = q.size();
-            vector<int>temp;
-            while(n--){
-                TreeNode* node = q.front();
-                q.pop();
-                 temp.push_back( node->val);
-                  if( node->left) q.push( node->left);
-                  if(node->right) q.push( node->right);
+        if(!root) return ans;
+        queue<TreeNode*>levelQueue;
+        levelQueue.push(root);
+        while(!levelQueue.empty()){
+            int currSize = levelQueue.size();
+             vector<int>temp;
+            for( int i =0; i<currSize; i++){
+                TreeNode* node = levelQueue.front();
+                levelQueue.pop();
+                temp.push_back(node->val);
+                if( node->left) levelQueue.push(node->left);
+                if( node->right) levelQueue.push(node->right);
 
             }
-            ans.push_back( temp);
+            ans.push_back(temp);
         }
-        return  ans;
+         return  ans;
+
+
         
     }
 };
