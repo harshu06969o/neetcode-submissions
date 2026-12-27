@@ -12,12 +12,10 @@
 
 class Solution {
 public:
-     int maxheight( TreeNode* root){
-        if(!root) return 0;
-        return 1+ max( maxheight( root->left), maxheight( root->right));
-     }
     int maxDepth(TreeNode* root) {
-        return maxheight( root);
+        if(!root) return 0;
+         return 1+ max( maxDepth(root->left), maxDepth(root->right));
+
         
     }
 };
