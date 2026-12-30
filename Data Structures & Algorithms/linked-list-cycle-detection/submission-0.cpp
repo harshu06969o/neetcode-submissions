@@ -12,18 +12,18 @@
 class Solution {
 public:
     bool hasCycle(ListNode* head) {
-         if( head==nullptr || head->next==nullptr) return false;
-          ListNode* slowptr = head;
-          ListNode* fastptr = head;
-          while( fastptr!=nullptr && fastptr->next!=nullptr){
-              slowptr = slowptr->next;
-              fastptr = fastptr->next->next;
-              if( slowptr == fastptr ) return true;
+        ListNode* fast = head;
+        ListNode* slow = head;
 
+        while (fast != nullptr && fast->next != nullptr) {
+            fast = fast->next->next;
+            slow = slow->next;
 
-          }
-          return false;
+            if (fast == slow) {
+                return true;
+            }
+        }
 
-        
+        return false;
     }
 };
