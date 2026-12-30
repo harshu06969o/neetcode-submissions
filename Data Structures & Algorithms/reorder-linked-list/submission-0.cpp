@@ -8,54 +8,52 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
-
 class Solution {
 public:
-ListNode* reverseList(ListNode* head) {
-        ListNode *  temp = nullptr;
-        ListNode* curr = head;
-        while(curr){
-            ListNode* storage= curr->next;
+ListNode* findMiddle( ListNode* head){
+       ListNode* slow = head;
+       ListNode * fast = head;
+          while( fast!=nullptr && fast->next!=nullptr){
+                fast = fast->next->next;
+                slow = slow->next;
+          }
+          return slow;
+}
+     ListNode* reverseLL(ListNode* head) {
+      ListNode* currNode = head;
+      ListNode* prevNode = nullptr;
+      while( currNode!=nullptr){
+          ListNode* temp = currNode->next;
+          currNode->next = prevNode ;
+          prevNode = currNode;
+          currNode = temp;
+      }
+      return prevNode;
 
-            curr->next = temp;
-            temp = curr;
-            curr= storage;
-
-
-        }
-        return temp;
         
     }
+
     void reorderList(ListNode* head) {
-        ListNode* temp = head;
-        int cnt =0;
-        while( temp!=nullptr){
-            cnt++;
-            temp= temp->next;
-
-        }
-         int ind =  cnt-(cnt/2)-1;
-         ListNode* ptrind = head;
-          for( int i =1; i<=ind;i++){
-            ptrind= ptrind ->next;
-          }
-           ListNode* rll = reverseList( ptrind->next);
-           ptrind->next = nullptr;
-           ListNode* curr = head;
-           ListNode* prev = rll;
-           while( curr!=nullptr &&  prev!=nullptr){
-            ListNode* currnext = curr->next;
-            ListNode* prevnext = prev->next;
-            curr->next= prev;
-            prev->next = currnext;
-            curr= currnext;
-            prev = prevnext;
-
-           }
-             
+         
+        ListNode* middleNode = findMiddle(head);
+        ListNode* secondHalf = reverseLL( middleNode->next);
+        middleNode->next = nullptr;
+         ListNode* firstHalf = head;
+         
+         while(secondHalf!=nullptr){
+             ListNode* firstNext = firstHalf->next;
+             ListNode* secondNext = secondHalf->next;
+             firstHalf->next = secondHalf ;
+             secondHalf->next = firstNext;
+             firstHalf = firstNext;
+             secondHalf = secondNext;
+         }
+        
 
 
 
+
+        
 
 
         
