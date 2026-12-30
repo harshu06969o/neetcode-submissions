@@ -12,36 +12,42 @@
 class Solution {
 public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
-        ListNode* start = new ListNode(-1);
-        ListNode* temp = start;
-         ListNode* curr1 = list1;
-         ListNode* curr2 = list2;
-         while( list1!=nullptr && list2!=nullptr){
-            if( list1->val >= list2->val){
-                temp->next = new ListNode( list2->val);
-                temp= temp->next;
-                list2= list2->next;
-            }
-            else{
-                temp->next = new ListNode( list1->val);
-                temp = temp->next;
-                list1= list1->next;
-            }
+        ListNode* head = new ListNode (-1);
+        ListNode* currHead = head;
+        ListNode* currNode1 = list1;
+        ListNode* currNode2 = list2;
+        while( currNode1 != nullptr && currNode2 != nullptr){
+             if( currNode1->val <= currNode2->val){
+                 head->next = new ListNode (currNode1->val);
+                  head = head->next;
+                  currNode1= currNode1->next;
+             }
+             else {
+                 head->next = new ListNode ( currNode2->val);
+                  head = head->next;
+                  currNode2= currNode2->next;
+
+                
+             }
+
+        }
+         if( currNode1){
+             while(currNode1 != nullptr) {
+                head->next = new ListNode ( currNode1->val);
+                  head = head->next;
+                  currNode1= currNode1->next;
+
+             }
          }
-          while( list1!=nullptr){
-            temp->next = new ListNode( list1->val);
-                temp= temp->next;
-                list1= list1->next;
-             
-          }
-          while( list2!=nullptr){
-            temp->next = new ListNode( list2->val);
-                temp= temp->next;
-                list2= list2->next;
-             
-          }
-          return start->next;
-           
+         if( currNode2){
+            while(currNode2 != nullptr) {
+            head->next = new ListNode ( currNode2->val);
+                  head = head->next;
+                  currNode2= currNode2->next;}
+
+
+         }
+         return currHead->next;
         
     }
 };
