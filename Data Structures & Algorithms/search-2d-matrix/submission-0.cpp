@@ -1,23 +1,20 @@
 class Solution {
 public:
     bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        int numOfRows = matrix.size();
-        int numOfCol = matrix[0].size();
-        int startInd = 0;
-         int endInd = ( (numOfRows*numOfCol) -1);
-          while( startInd<= endInd){
-             int midInd = startInd+ ( endInd- startInd)/2;
-               int currrow = midInd/ numOfCol;
-               int currcol = midInd % numOfCol;
-               if( matrix[currrow][currcol] == target) return true;
-               else if( matrix[currrow][currcol]>  target) endInd= midInd-1;
-               else startInd = midInd+1;
+        int ROWS = matrix.size(), COLS = matrix[0].size();
 
-          }
-           return false;
-
-
-
-        
+        int l = 0, r = ROWS * COLS - 1;
+        while (l <= r) {
+            int m = l + (r - l) / 2;
+            int row = m / COLS, col = m % COLS;
+            if (target > matrix[row][col]) {
+                l = m + 1;
+            } else if (target < matrix[row][col]) {
+                r = m - 1;
+            } else {
+                return true;
+            }
+        }
+        return false;
     }
 };
