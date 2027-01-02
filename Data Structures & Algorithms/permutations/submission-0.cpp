@@ -1,39 +1,26 @@
 class Solution {
+    vector<vector<int>> res;
 public:
-    vector<vector<int>> ans;
-    vector<int> temp;
-
-    void solve(vector<int>& nums, vector<bool>& visited) {
-
-        if (temp.size() == nums.size()) {
-            ans.push_back(temp);
-            return;
-        }
-
-        for (int i = 0; i < nums.size(); i++) {
-
-            if (visited[i])
-                continue;
-
-            // Choose
-            visited[i] = true;
-            temp.push_back(nums[i]);
-
-            // Explore
-            solve(nums, visited);
-
-            // Undo
-            temp.pop_back();
-            visited[i] = false;
-        }
+    vector<vector<int>> permute(vector<int>& nums) {
+        vector<bool> pick(nums.size(), false);
+        vector<int> perm;
+        backtrack(perm, nums, pick);
+        return res;
     }
 
-    vector<vector<int>> permute(vector<int>& nums) {
-
-        vector<bool> visited(nums.size(), false);
-
-        solve(nums, visited);
-
-        return ans;
+    void backtrack(vector<int>& perm, vector<int>& nums, vector<bool>& pick) {
+        if (perm.size() == nums.size()) {
+            res.push_back(perm);
+            return;
+        }
+        for (int i = 0; i < nums.size(); i++) {
+            if (!pick[i]) {
+                perm.push_back(nums[i]);
+                pick[i] = true;
+                backtrack(perm, nums, pick);
+                perm.pop_back();
+                pick[i] = false;
+            }
+        }
     }
 };
